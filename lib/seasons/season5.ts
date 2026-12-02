@@ -332,36 +332,64 @@ export const season5: Season = {
             status: "manual",
             titleKey: "tasks.s5ML25.title",
             descriptionKey: "tasks.s5ML25.description",
+            rewards: [
+              rewardOf("frozen_civilization_legacy", 100),
+              rewardOf("edelines_rifle"),
+            ],
+            progressMax: 1,
           },
           {
             id: "s5-ml-26",
             status: "manual",
             titleKey: "tasks.s5ML26.title",
             descriptionKey: "tasks.s5ML26.description",
+            rewards: [
+              rewardOf("frozen_civilization_legacy", 100),
+              rewardOf("darias_telekinetic_cannon"),
+            ],
+            progressMax: 1,
           },
           {
             id: "s5-ml-27",
             status: "manual",
             titleKey: "tasks.s5ML27.title",
             descriptionKey: "tasks.s5ML27.description",
+            rewards: [
+              rewardOf("frozen_civilization_legacy", 100),
+              rewardOf("promise_exchanged_in_snow_daria"),
+            ],
+            progressMax: 1,
           },
           {
             id: "s5-ml-28",
             status: "manual",
             titleKey: "tasks.s5ML28.title",
             descriptionKey: "tasks.s5ML28.description",
+            rewards: [
+              rewardOf("frozen_civilization_legacy", 100),
+              rewardOf("promise_exchanged_in_snow_waltraute"),
+            ],
+            progressMax: 1,
           },
           {
             id: "s5-ml-29",
             status: "manual",
             titleKey: "tasks.s5ML29.title",
             descriptionKey: "tasks.s5ML29.description",
+            rewards: [
+              rewardOf("frozen_civilization_legacy", 300),
+            ],
+            progressMax: 1,
           },
           {
             id: "s5-ml-30",
             status: "manual",
             titleKey: "tasks.s5ML30.title",
             descriptionKey: "tasks.s5ML30.description",
+            rewards: [
+              rewardOf("frozen_civilization_legacy", 500),
+            ],
+            progressMax: 1,
           },
         ],
       },
@@ -1036,12 +1064,20 @@ export const season5: Season = {
             status: "manual",
             titleKey: "tasks.s5CA69.title",
             descriptionKey: "tasks.s5CA69.description",
+            rewards: [
+              rewardOf("frozen_civilization_legacy", 200),
+            ],
+            progressMax: 1,
           },
           {
             id: "s5-ca-70",
             status: "manual",
             titleKey: "tasks.s5CA70.title",
             descriptionKey: "tasks.s5CA70.description",
+            rewards: [
+              rewardOf("frozen_civilization_legacy", 200),
+            ],
+            progressMax: 1,
           },
         ],
       },
@@ -1140,7 +1176,7 @@ export const season5: Season = {
             rewards: [
               rewardOf("perfect_taxidermy"),
             ],
-            childIds: ["s5-br-11", "s5-br-12", "s5-br-13", "s5-br-16"],
+            childIds: ["s5-br-11", "s5-br-12", "s5-br-13", "s5-br-16", "s5-br-18"],
           },
           {
             id: "s5-br-11",
@@ -1181,7 +1217,7 @@ export const season5: Season = {
               rewardOf("frozen_civilization_legacy", 1000),
               rewardOf("ruler_of_snowfield"),
             ],
-            childIds: ["s5-br-15", "s5-br-18", "s5-br-19"],
+            childIds: ["s5-br-15", "s5-br-18"],
           },
           {
             id: "s5-br-15",
@@ -1220,6 +1256,10 @@ export const season5: Season = {
             status: "manual",
             titleKey: "tasks.s5BR18.title",
             descriptionKey: "tasks.s5BR18.description",
+            rewards: [
+              rewardOf("frozen_civilization_legacy", 2000),
+            ],
+            progressMax: 1,
             isChild: true,
           },
           {
@@ -1227,7 +1267,11 @@ export const season5: Season = {
             status: "manual",
             titleKey: "tasks.s5BR19.title",
             descriptionKey: "tasks.s5BR19.description",
-            isChild: true,
+            rewards: [
+              rewardOf("id_card_ceiling_wall"),
+              rewardOf("save_data_ceiling_wall"),
+            ],
+            progressMax: 1,
           },
         ],
       },

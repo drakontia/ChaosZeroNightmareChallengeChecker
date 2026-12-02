@@ -91,7 +91,13 @@ export type RewardKey =
   | "save_data_tree_of_wishes"
   | "rossweisse_dual_swords"
   | "sig_ornament"
-  | "promise_exchanged_in_snow_rossweisse";
+  | "promise_exchanged_in_snow_rossweisse"
+  | "edelines_rifle"
+  | "darias_telekinetic_cannon"
+  | "promise_exchanged_in_snow_daria"
+  | "promise_exchanged_in_snow_waltraute"
+  | "id_card_ceiling_wall"
+  | "save_data_ceiling_wall";
 
 export interface Reward {
   image: string;

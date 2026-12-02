@@ -233,50 +233,50 @@
   },
   {
     "category": "任務記録",
-    "title": "アップデート予定です。",
-    "description": "未確認エリア：屈折した欲望【】確認",
-    "reward": "",
-    "progress": "",
+    "title": "引き裂かれた哀願",
+    "description": "ストーリー-第3章【#03 一人にしないで】完了",
+    "reward": "凍てつく文明の資産×100、エデリンの長銃",
+    "progress": "0/1",
     "parent": ""
   },
   {
     "category": "任務記録",
-    "title": "アップデート予定です。",
-    "description": "未確認エリア：屈折した欲望【】確認",
-    "reward": "",
-    "progress": "",
+    "title": "もう一度、最初へ",
+    "description": "ストーリー-第3章【#08 移譲】完了",
+    "reward": "凍てつく文明の資産×100、ダリアの念動砲",
+    "progress": "0/1",
     "parent": ""
   },
   {
     "category": "任務記録",
-    "title": "アップデート予定です。",
-    "description": "未確認エリア：屈折した欲望【】確認",
-    "reward": "",
-    "progress": "",
+    "title": "望んだ結末",
+    "description": "ストーリー-第3章【#11 再生】完了",
+    "reward": "凍てつく文明の資産×100、雪に交わした約束・ダリア",
+    "progress": "0/1",
     "parent": ""
   },
   {
     "category": "任務記録",
-    "title": "アップデート予定です。",
-    "description": "未確認エリア：屈折した欲望【】確認",
-    "reward": "",
-    "progress": "",
+    "title": "雪の中に埋めた春",
+    "description": "ストーリー-第3章【#12 約束】完了",
+    "reward": "凍てつく文明の資産×100、雪に交わした約束・ヴァルトラウテ",
+    "progress": "0/1",
     "parent": ""
   },
   {
     "category": "任務記録",
-    "title": "アップデート予定です。",
-    "description": "未確認エリア：屈折した欲望【】確認",
-    "reward": "",
-    "progress": "",
+    "title": "一人にしないで",
+    "description": "未確認エリア：記憶の果て【記憶：一人にしないで】確認",
+    "reward": "凍てつく文明の資産×300",
+    "progress": "0/1",
     "parent": ""
   },
   {
     "category": "任務記録",
-    "title": "アップデート予定です。",
-    "description": "未確認エリア：屈折した欲望【】確認",
-    "reward": "",
-    "progress": "",
+    "title": "一人で背負ったもの",
+    "description": "ダリアと一緒に未確認エリア：記憶の果て【記憶：一人にしないで】確認",
+    "reward": "凍てつく文明の資産×500",
+    "progress": "0/1",
     "parent": ""
   },
   {
@@ -825,18 +825,18 @@
   },
   {
     "category": "カオス究明",
-    "title": "アップデート予定です。",
-    "description": "",
-    "reward": "",
-    "progress": "",
+    "title": "あの日の痕跡",
+    "description": "ダリアと一緒に未確認エリア【触れようとする者】で、【ファウスティナの日記】を確認する",
+    "reward": "凍てつく文明の資産×200",
+    "progress": "0/1",
     "parent": ""
   },
   {
     "category": "カオス究明",
-    "title": "アップデート予定です。",
-    "description": "",
-    "reward": "",
-    "progress": "",
+    "title": "手放した規律",
+    "description": "ダリアと一緒に未確認エリア【最も深い場所】で流れに身を委ねる",
+    "reward": "凍てつく文明の資産×200",
+    "progress": "0/1",
     "parent": ""
   },
   {
@@ -977,19 +977,19 @@
   },
   {
     "category": "戦闘報告",
-    "title": "アップデート予定です。",
-    "description": "",
-    "reward": "",
-    "progress": "",
-    "parent": "雪原の支配者"
+    "title": "忍耐の果て",
+    "description": "カオス - 【天井の防壁】記憶の果てで【ヴァルトラウテ】との戦闘中、人対0達成後に完了",
+    "reward": "凍てつく文明の資産×2000",
+    "progress": "0/1",
+    "parent": "極地専門ハンター"
   },
   {
     "category": "戦闘報告",
-    "title": "アップデート予定です。",
-    "description": "",
-    "reward": "",
-    "progress": "",
-    "parent": "雪原の支配者"
+    "title": "血で結ばれた悪縁",
+    "description": "カオス【天上の防壁】記憶の果てで【ヴァルトラウテ】を撃破",
+    "reward": "IDカード・天井の防壁、セーブデータ・天井の防壁",
+    "progress": "0/1",
+    "parent": ""
   },
   {
     "category": "壊滅作戦",

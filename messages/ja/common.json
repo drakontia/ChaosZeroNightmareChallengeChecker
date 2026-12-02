@@ -1447,28 +1447,28 @@
       "description": "ブレイズベルと一緒に未確認エリア：記憶の果て【記憶：僕を信じて】確認"
     },
     "s5ML25": {
-      "title": "アップデート予定です。",
-      "description": "未確認エリア：屈折した欲望【】確認"
+      "title": "引き裂かれた哀願",
+      "description": "ストーリー-第3章【#03 一人にしないで】完了"
     },
     "s5ML26": {
-      "title": "アップデート予定です。",
-      "description": "未確認エリア：屈折した欲望【】確認"
+      "title": "もう一度、最初へ",
+      "description": "ストーリー-第3章【#08 移譲】完了"
     },
     "s5ML27": {
-      "title": "アップデート予定です。",
-      "description": "未確認エリア：屈折した欲望【】確認"
+      "title": "望んだ結末",
+      "description": "ストーリー-第3章【#11 再生】完了"
     },
     "s5ML28": {
-      "title": "アップデート予定です。",
-      "description": "未確認エリア：屈折した欲望【】確認"
+      "title": "雪の中に埋めた春",
+      "description": "ストーリー-第3章【#12 約束】完了"
     },
     "s5ML29": {
-      "title": "アップデート予定です。",
-      "description": "未確認エリア：屈折した欲望【】確認"
+      "title": "一人にしないで",
+      "description": "未確認エリア：記憶の果て【記憶：一人にしないで】確認"
     },
     "s5ML30": {
-      "title": "アップデート予定です。",
-      "description": "未確認エリア：屈折した欲望【】確認"
+      "title": "一人で背負ったもの",
+      "description": "ダリアと一緒に未確認エリア：記憶の果て【記憶：一人にしないで】確認"
     },
     "s5CA1": {
       "title": "カオス征服Ⅰ",
@@ -1743,12 +1743,12 @@
       "description": "ブレイズベルと一緒に未確認エリア【揺らぐ信仰】で市長の銅像を調べる"
     },
     "s5CA69": {
-      "title": "アップデート予定です。",
-      "description": ""
+      "title": "あの日の痕跡",
+      "description": "ダリアと一緒に未確認エリア【触れようとする者】で、【ファウスティナの日記】を確認する"
     },
     "s5CA70": {
-      "title": "アップデート予定です。",
-      "description": ""
+      "title": "手放した規律",
+      "description": "ダリアと一緒に未確認エリア【最も深い場所】で流れに身を委ねる"
     },
     "s5BR1": {
       "title": "輝かしき過去の痕跡",
@@ -1819,12 +1819,12 @@
       "description": "カオス -【天上の防壁】記憶の果てで審判の代理人を撃破"
     },
     "s5BR18": {
-      "title": "アップデート予定です。",
-      "description": ""
+      "title": "忍耐の果て",
+      "description": "カオス - 【天井の防壁】記憶の果てで【ヴァルトラウテ】との戦闘中、人対0達成後に完了"
     },
     "s5BR19": {
-      "title": "アップデート予定です。",
-      "description": ""
+      "title": "血で結ばれた悪縁",
+      "description": "カオス【天上の防壁】記憶の果てで【ヴァルトラウテ】を撃破"
     },
     "s5AN1": {
       "title": "星雲の歪み-【ヴィアデウス】撃破",
@@ -2039,7 +2039,13 @@
       "save_data_tree_of_wishes": "セーブデータ・願いの木",
       "rossweisse_dual_swords": "ロスヴァイセの双剣",
       "sig_ornament": "シグの飾り",
-      "promise_exchanged_in_snow_rossweisse": "雪に交わした約束・ロスヴァイセ"
+      "promise_exchanged_in_snow_rossweisse": "雪に交わした約束・ロスヴァイセ",
+      "edelines_rifle": "エデリンの長銃",
+      "darias_telekinetic_cannon": "ダリアの念動砲",
+      "promise_exchanged_in_snow_daria": "雪に交わした約束・ダリア",
+      "promise_exchanged_in_snow_waltraute": "雪に交わした約束・ヴァルトラウテ",
+      "id_card_ceiling_wall": "IDカード・天井の防壁",
+      "save_data_ceiling_wall": "セーブデータ・天井の防壁"
     }
   }
 }

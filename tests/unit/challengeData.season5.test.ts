@@ -73,6 +73,128 @@ describe("season 5 challenge data", () => {
     }
   });
 
+  test("includes the ten Season 5 part 3 challenges from issue #59", () => {
+    const taskMessages = jaMessages.tasks as Record<string, { title?: string; description?: string }>;
+    const issueEntries = [
+      {
+        id: "s5-ml-25",
+        title: "引き裂かれた哀願",
+        description: "ストーリー-第3章【#03 一人にしないで】完了",
+        progressMax: 1,
+        rewards: [
+          "rewards.season5.frozen_civilization_legacy:100",
+          "rewards.season5.edelines_rifle",
+        ],
+      },
+      {
+        id: "s5-ml-26",
+        title: "もう一度、最初へ",
+        description: "ストーリー-第3章【#08 移譲】完了",
+        progressMax: 1,
+        rewards: [
+          "rewards.season5.frozen_civilization_legacy:100",
+          "rewards.season5.darias_telekinetic_cannon",
+        ],
+      },
+      {
+        id: "s5-ml-27",
+        title: "望んだ結末",
+        description: "ストーリー-第3章【#11 再生】完了",
+        progressMax: 1,
+        rewards: [
+          "rewards.season5.frozen_civilization_legacy:100",
+          "rewards.season5.promise_exchanged_in_snow_daria",
+        ],
+      },
+      {
+        id: "s5-ml-28",
+        title: "雪の中に埋めた春",
+        description: "ストーリー-第3章【#12 約束】完了",
+        progressMax: 1,
+        rewards: [
+          "rewards.season5.frozen_civilization_legacy:100",
+          "rewards.season5.promise_exchanged_in_snow_waltraute",
+        ],
+      },
+      {
+        id: "s5-ml-29",
+        title: "一人にしないで",
+        description: "未確認エリア：記憶の果て【記憶：一人にしないで】確認",
+        progressMax: 1,
+        rewards: ["rewards.season5.frozen_civilization_legacy:300"],
+      },
+      {
+        id: "s5-ml-30",
+        title: "一人で背負ったもの",
+        description: "ダリアと一緒に未確認エリア：記憶の果て【記憶：一人にしないで】確認",
+        progressMax: 1,
+        rewards: ["rewards.season5.frozen_civilization_legacy:500"],
+      },
+      {
+        id: "s5-ca-69",
+        title: "あの日の痕跡",
+        description: "ダリアと一緒に未確認エリア【触れようとする者】で、【ファウスティナの日記】を確認する",
+        progressMax: 1,
+        rewards: ["rewards.season5.frozen_civilization_legacy:200"],
+      },
+      {
+        id: "s5-ca-70",
+        title: "手放した規律",
+        description: "ダリアと一緒に未確認エリア【最も深い場所】で流れに身を委ねる",
+        progressMax: 1,
+        rewards: ["rewards.season5.frozen_civilization_legacy:200"],
+      },
+      {
+        id: "s5-br-18",
+        title: "忍耐の果て",
+        description: "カオス - 【天井の防壁】記憶の果てで【ヴァルトラウテ】との戦闘中、人対0達成後に完了",
+        progressMax: 1,
+        rewards: ["rewards.season5.frozen_civilization_legacy:2000"],
+      },
+      {
+        id: "s5-br-19",
+        title: "血で結ばれた悪縁",
+        description: "カオス【天上の防壁】記憶の果てで【ヴァルトラウテ】を撃破",
+        progressMax: 1,
+        rewards: [
+          "rewards.season5.id_card_ceiling_wall",
+          "rewards.season5.save_data_ceiling_wall",
+        ],
+      },
+    ];
+
+    const tasksById = new Map(tasks.map((task) => [task.id, task]));
+
+    for (const entry of issueEntries) {
+      const task = tasksById.get(entry.id);
+      expect(task, entry.id).toBeDefined();
+      const [, key] = task?.titleKey.split(".") ?? [];
+      expect(taskMessages[key]?.title).toBe(entry.title);
+      expect(taskMessages[key]?.description).toBe(entry.description);
+      expect(task?.progressMax).toBe(entry.progressMax);
+      expect(
+        task?.rewards?.map((reward) =>
+          reward.amount === undefined ? reward.altKey : `${reward.altKey}:${reward.amount}`,
+        ),
+      ).toEqual(entry.rewards);
+    }
+
+    const battleTasks = categories.find((category) => category.id === "battle-report")?.tasks ?? [];
+    const byTitle = new Map(
+      battleTasks.map((task) => {
+        const [, key] = task.titleKey.split(".");
+        return [taskMessages[key]?.title, task];
+      }),
+    );
+    const endurance = byTitle.get("忍耐の果て");
+    const bond = byTitle.get("血で結ばれた悪縁");
+    const hunter = byTitle.get("極地専門ハンター");
+
+    expect(endurance?.isChild).toBe(true);
+    expect(hunter?.childIds).toContain(endurance?.id);
+    expect(bond?.isChild).toBeFalsy();
+  });
+
   test("includes the ten Season 5 part 2 challenges from issue #55", () => {
     const taskMessages = jaMessages.tasks as Record<string, { title?: string; description?: string }>;
     const issueEntries = [

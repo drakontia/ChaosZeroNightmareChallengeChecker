@@ -332,6 +332,30 @@ const REWARD_MAP: Record<RewardKey, { image: string; altKey: string }> = {
     image: "/rewards/season5/promise_exchanged_in_snow_rossweisse.png",
     altKey: "rewards.season5.promise_exchanged_in_snow_rossweisse",
   },
+  edelines_rifle: {
+    image: "/rewards/crystal.png",
+    altKey: "rewards.season5.edelines_rifle",
+  },
+  darias_telekinetic_cannon: {
+    image: "/rewards/crystal.png",
+    altKey: "rewards.season5.darias_telekinetic_cannon",
+  },
+  promise_exchanged_in_snow_daria: {
+    image: "/rewards/crystal.png",
+    altKey: "rewards.season5.promise_exchanged_in_snow_daria",
+  },
+  promise_exchanged_in_snow_waltraute: {
+    image: "/rewards/crystal.png",
+    altKey: "rewards.season5.promise_exchanged_in_snow_waltraute",
+  },
+  id_card_ceiling_wall: {
+    image: "/rewards/crystal.png",
+    altKey: "rewards.season5.id_card_ceiling_wall",
+  },
+  save_data_ceiling_wall: {
+    image: "/rewards/crystal.png",
+    altKey: "rewards.season5.save_data_ceiling_wall",
+  },
 };
 
 export function rewardOf(key: RewardKey, amount?: number): Reward {

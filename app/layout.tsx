@@ -2,7 +2,19 @@ import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/react";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
+import * as stylex from "@stylexjs/stylex";
 import "./globals.css";
+
+const styles = stylex.create({
+  html: { height: "100%" },
+  body: {
+    minHeight: "100%",
+    backgroundColor: "#f8fafc",
+    color: "#0f172a",
+    WebkitFontSmoothing: "antialiased",
+    MozOsxFontSmoothing: "grayscale",
+  },
+});
 
 export const metadata: Metadata = {
   title: "カオスゼロナイトメア 挑戦課題チェッカー",
@@ -18,8 +30,8 @@ export default async function RootLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} className="h-full">
-      <body className="min-h-full bg-zinc-50 text-zinc-900 antialiased">
+    <html lang={locale} {...stylex.props(styles.html)}>
+      <body {...stylex.props(styles.body)}>
         <NextIntlClientProvider locale={locale} messages={messages}>
           {children}
         </NextIntlClientProvider>

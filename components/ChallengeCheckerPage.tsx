@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
+import * as stylex from "@stylexjs/stylex";
 import { ChallengeHeader } from "@/components/ChallengeHeader";
 import { ChallengeSidebar } from "@/components/ChallengeSidebar";
 import { ChallengeTaskList } from "@/components/ChallengeTaskList";
@@ -9,6 +10,51 @@ import { Footer } from "@/components/Footer";
 import { challengeTabs, defaultSeasonId, getTabCompletion, seasons } from "@/lib";
 import { useChallengeProgress } from "@/hooks";
 import { ChallengeCategory } from "@/types";
+
+const styles = stylex.create({
+  main: {
+    marginInline: "auto",
+    display: "flex",
+    width: "100%",
+    maxWidth: "72rem",
+    flexDirection: "column",
+    gap: "2rem",
+    paddingInline: { default: "1rem", "@media (min-width: 48rem)": "2rem" },
+    paddingBlock: "2rem",
+  },
+  section: { display: "flex", flexDirection: "column", gap: "1.5rem" },
+  select: {
+    cursor: "pointer",
+    borderRadius: "0.5rem",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: {
+      default: "oklch(92% 0.004 286.32)",
+      ":hover": { "@media (hover: hover)": "oklch(70.5% 0.015 286.067)" },
+    },
+    backgroundColor: "#fff",
+    paddingInline: "0.75rem",
+    paddingBlock: "0.5rem",
+    fontSize: "1.875rem",
+    lineHeight: "2.25rem",
+    fontWeight: 700,
+    letterSpacing: "-0.025em",
+    color: "oklch(21% 0.006 285.885)",
+    boxShadow: {
+      default: "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+      ":focus-visible": "0 0 0 2px oklch(54.6% 0.245 262.881)",
+    },
+    outlineStyle: { default: null, ":focus-visible": "none" },
+    transition: "color 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1)",
+    alignSelf: "flex-start",
+  },
+  content: {
+    display: "flex",
+    flexDirection: { default: "column", "@media (min-width: 48rem)": "row" },
+    alignItems: { default: null, "@media (min-width: 48rem)": "flex-start" },
+    gap: "1rem",
+  },
+});
 
 export function ChallengeCheckerPage() {
   const t = useTranslations();
@@ -54,15 +100,15 @@ export function ChallengeCheckerPage() {
   );
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-8 md:px-8">
+    <main {...stylex.props(styles.main)}>
       <ChallengeHeader />
 
-      <section className="space-y-6">
+      <section {...stylex.props(styles.section)}>
         <select
           value={seasonId}
           onChange={(e) => setSeasonId(e.target.value)}
           aria-label={t("season.selectorLabel")}
-          className="cursor-pointer rounded-lg border border-zinc-200 bg-white px-3 py-2 text-3xl font-bold tracking-tight text-zinc-900 shadow-sm transition hover:border-zinc-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+          {...stylex.props(styles.select)}
         >
           {seasons.map((s) => (
             <option key={s.id} value={s.id}>
@@ -71,7 +117,7 @@ export function ChallengeCheckerPage() {
           ))}
         </select>
 
-        <div className="flex flex-col gap-4 md:flex-row md:items-start">
+        <div {...stylex.props(styles.content)}>
           <ChallengeSidebar
             activeTab={activeTab}
             tabs={challengeTabs}

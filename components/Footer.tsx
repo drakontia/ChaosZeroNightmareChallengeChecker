@@ -1,17 +1,36 @@
 import Link from "next/link";
+import * as stylex from "@stylexjs/stylex";
+
+const styles = stylex.create({
+  footer: {
+    marginTop: "1rem",
+    marginBottom: 0,
+    textAlign: "center",
+    fontSize: "0.875rem",
+    lineHeight: "1.25rem",
+    color: "oklch(55.2% 0.016 285.938)",
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "0.5rem",
+  },
+  separator: { display: { default: "none", "@media (min-width: 40rem)": "inline" } },
+  icon: { width: "1.5rem", height: "1.5rem" },
+});
 
 export function Footer() {
   return (
-    <footer className="mt-4 mb-0 text-center text-sm text-zinc-500 flex flex-wrap items-center justify-center gap-2">
+    <footer {...stylex.props(styles.footer)}>
       <span>ChaosZeroNightmare Challenge Checker © 2026 Drakontia</span>
-      <span className="hidden sm:inline">·</span>
+      <span {...stylex.props(styles.separator)}>·</span>
       <Link
         href="https://github.com/drakontia/ChaosZeroNightmareChallengeChecker"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="GitHub"
       >
-        <svg viewBox="0 0 98 96" className="w-6 h-6" aria-hidden>
+        <svg viewBox="0 0 98 96" {...stylex.props(styles.icon)} aria-hidden>
           <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -20,8 +39,8 @@ export function Footer() {
           />
         </svg>
       </Link>
-      <span className="hidden sm:inline">·</span>
-      <span className="inline">GPL v3</span>
+      <span {...stylex.props(styles.separator)}>·</span>
+      <span>GPL v3</span>
     </footer>
   );
 }

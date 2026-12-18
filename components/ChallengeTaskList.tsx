@@ -4,7 +4,92 @@ import Image from "next/image";
 import { Info, Check } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
+import * as stylex from "@stylexjs/stylex";
 import { ChallengeTask } from "@/types";
+
+const styles = stylex.create({
+  section: {
+    width: "100%",
+    borderRadius: "0.75rem",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: "oklch(92% 0.004 286.32)",
+    backgroundColor: "#fff",
+    padding: "1rem",
+    boxShadow: "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+  },
+  list: { display: "flex", flexDirection: "column", gap: "0.75rem" },
+  task: {
+    display: "grid",
+    gridTemplateColumns: "auto 1fr auto auto 96px",
+    alignItems: "center",
+    gap: "0.75rem",
+    borderRadius: "0.5rem",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: "oklch(92% 0.004 286.32)",
+    padding: "0.75rem",
+    backgroundColor: "#fff",
+  },
+  achieved: { backgroundColor: "oklch(97.9% 0.021 166.113)" },
+  checkbox: {
+    height: "1.25rem",
+    width: "1.25rem",
+    cursor: "pointer",
+    borderRadius: "0.25rem",
+    borderColor: "oklch(87.1% 0.006 286.286)",
+    color: "oklch(59.6% 0.145 163.225)",
+    outlineStyle: { default: null, ":focus-visible": "none" },
+    boxShadow: { default: null, ":focus-visible": "0 0 0 2px oklch(59.6% 0.145 163.225)" },
+  },
+  child: { paddingLeft: "1.25rem" },
+  title: { fontSize: "1rem", lineHeight: "1.5rem", fontWeight: 600, color: "oklch(21% 0.006 285.885)" },
+  description: { fontSize: "0.875rem", lineHeight: "1.25rem", color: "oklch(44.2% 0.017 285.786)" },
+  popupContainer: { position: "relative", display: "flex", alignItems: "center" },
+  infoButton: {
+    borderRadius: "0.25rem",
+    padding: "0.25rem",
+    color: { default: "oklch(55.2% 0.016 285.938)", ":hover": { "@media (hover: hover)": "oklch(37% 0.013 285.805)" } },
+    outlineStyle: { default: null, ":focus-visible": "none" },
+    boxShadow: { default: null, ":focus-visible": "0 0 0 2px oklch(54.6% 0.245 262.881)" },
+  },
+  popup: {
+    position: "absolute",
+    left: "1.5rem",
+    top: 0,
+    zIndex: 10,
+    minWidth: "12rem",
+    borderRadius: "0.5rem",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: "oklch(92% 0.004 286.32)",
+    backgroundColor: "#fff",
+    padding: "0.75rem",
+    boxShadow: "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+  },
+  popupList: { display: "flex", flexDirection: "column", gap: "0.25rem" },
+  popupItem: { display: "flex", alignItems: "center", gap: "0.5rem" },
+  checkContainer: { display: "flex", height: "1rem", width: "1rem", flexShrink: 0, alignItems: "center", justifyContent: "center" },
+  checkIcon: { color: "oklch(59.6% 0.145 163.225)" },
+  childTitle: { flex: 1, fontSize: "0.875rem", lineHeight: "1.25rem", color: "oklch(37% 0.013 285.805)" },
+  childStatus: { fontSize: "0.75rem", lineHeight: "1rem", color: "oklch(37% 0.013 285.805)" },
+  childAchieved: { color: "oklch(70.5% 0.015 286.067)" },
+  rewards: { display: "flex", justifyContent: "center", gap: "0.25rem" },
+  reward: { position: "relative" },
+  amount: {
+    position: "absolute",
+    bottom: 0,
+    right: 0,
+    borderRadius: "0.25rem",
+    backgroundColor: "rgb(0 0 0 / 0.6)",
+    paddingInline: "0.125rem",
+    fontSize: "10px",
+    fontWeight: 700,
+    lineHeight: 1.25,
+    color: "#fff",
+  },
+  progress: { fontSize: "0.875rem", lineHeight: "1.25rem", fontWeight: 500, color: "oklch(37% 0.013 285.805)" },
+});
 
 interface ChallengeTaskListProps {
   tasks: ChallengeTask[];
@@ -43,8 +128,8 @@ export function ChallengeTaskList({
   );
 
   return (
-    <section className="w-full rounded-xl border border-zinc-200 bg-white p-4 shadow-sm" aria-label={t("tasks.section")}>
-      <ul className="space-y-3">
+    <section {...stylex.props(styles.section)} aria-label={t("tasks.section")}>
+      <ul {...stylex.props(styles.list)}>
         {sortedTasks.map((task) => {
           const achieved = achievedTaskIds.has(task.id);
           const manuallyChecked = checkedTaskIds.includes(task.id);
@@ -56,57 +141,55 @@ export function ChallengeTaskList({
           return (
             <li
               key={task.id}
-              className={`grid grid-cols-[auto_1fr_auto_auto_96px] items-center gap-3 rounded-lg border border-zinc-200 p-3 ${
-                achieved ? "bg-emerald-50" : "bg-white"
-              }`}
+              {...stylex.props(styles.task, achieved && styles.achieved)}
             >
               <input
                 type="checkbox"
-                className="h-5 w-5 cursor-pointer rounded border-zinc-300 text-emerald-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+                {...stylex.props(styles.checkbox)}
                 checked={achieved}
                 onChange={() => onToggleTask(task)}
                 aria-label={titleText}
                 disabled={isDerived}
               />
 
-              <div className={task.isChild ? "pl-5" : ""}>
-                <p className="text-base font-semibold text-zinc-900">{titleText}</p>
-                {descriptionText && <p className="text-sm text-zinc-600">{descriptionText}</p>}
+              <div {...stylex.props(task.isChild && styles.child)}>
+                <p {...stylex.props(styles.title)}>{titleText}</p>
+                {descriptionText && <p {...stylex.props(styles.description)}>{descriptionText}</p>}
               </div>
 
-              <div className="relative flex items-center">
+              <div {...stylex.props(styles.popupContainer)}>
                 {isDerived && (
                   <>
                     <button
                       type="button"
                       aria-label={t("tasks.childList.open")}
                       onClick={() => setOpenPopupTaskId(isPopupOpen ? null : task.id)}
-                      className="rounded p-1 text-zinc-500 hover:text-zinc-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                      {...stylex.props(styles.infoButton)}
                     >
                       <Info size={18} />
                     </button>
                     {isPopupOpen && (
                       <div
                         role="dialog"
-                        className="absolute left-6 top-0 z-10 min-w-48 rounded-lg border border-zinc-200 bg-white p-3 shadow-lg"
+                        {...stylex.props(styles.popup)}
                       >
-                        <ul className="space-y-1">
+                        <ul {...stylex.props(styles.popupList)}>
                           {(task.childIds ?? []).map((childId) => {
                             const child = taskById.get(childId);
                             const childAchieved = achievedTaskIds.has(childId);
                             return (
                               <li
                                 key={childId}
-                                className="flex items-center gap-2"
+                                {...stylex.props(styles.popupItem)}
                                 aria-label={child ? `${resolveText(child.titleKey)}${childAchieved ? ` ${t("tasks.childList.completed")}` : ""}` : childId}
                               >
-                                <span className="flex h-4 w-4 shrink-0 items-center justify-center">
-                                  {childAchieved && <Check size={14} className="text-emerald-600" />}
+                                <span {...stylex.props(styles.checkContainer)}>
+                                  {childAchieved && <Check size={14} {...stylex.props(styles.checkIcon)} />}
                                 </span>
-                                <span className={`flex-1 text-sm ${childAchieved ? "text-zinc-400" : "text-zinc-700"}`}>
+                                <span {...stylex.props(styles.childTitle, childAchieved && styles.childAchieved)}>
                                   {child ? resolveText(child.titleKey) : childId}
                                 </span>
-                                <span className={`text-xs ${childAchieved ? "text-zinc-400" : "text-zinc-700"}`}>{t("tasks.childList.completed")}</span>
+                                <span {...stylex.props(styles.childStatus, childAchieved && styles.childAchieved)}>{t("tasks.childList.completed")}</span>
                               </li>
                             );
                           })}
@@ -117,12 +200,12 @@ export function ChallengeTaskList({
                 )}
               </div>
 
-              <div className="flex justify-center gap-1">
+              <div {...stylex.props(styles.rewards)}>
                 {task.rewards?.map((reward) => (
-                  <div key={reward.altKey} className="relative">
+                  <div key={reward.altKey} {...stylex.props(styles.reward)}>
                     <Image src={reward.image} alt={resolveText(reward.altKey)} width={56} height={56} />
                     {reward.amount !== undefined && (
-                      <span className="absolute bottom-0 right-0 rounded bg-black/60 px-0.5 text-[10px] font-bold leading-tight text-white">
+                      <span {...stylex.props(styles.amount)}>
                         {reward.amount.toLocaleString()}
                       </span>
                     )}
@@ -130,7 +213,7 @@ export function ChallengeTaskList({
                 ))}
               </div>
 
-              <p className="text-sm font-medium text-zinc-700">
+              <p {...stylex.props(styles.progress)}>
                 {isDerived
                   ? `${task.childIds?.filter((id) => achievedTaskIds.has(id)).length ?? 0}/${task.childIds?.length ?? 0}`
                   : manuallyChecked

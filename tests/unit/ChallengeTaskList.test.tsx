@@ -334,7 +334,7 @@ describe("ChallengeTaskList — resolveText edge cases", () => {
 });
 
 describe("ChallengeTaskList — child task indentation", () => {
-  test("applies pl-5 class to child task content wrapper", () => {
+  test("indents child task content", () => {
     render(
       <ChallengeTaskList
         tasks={[childTask1]}
@@ -345,7 +345,7 @@ describe("ChallengeTaskList — child task indentation", () => {
     );
 
     const title = screen.getByText("tasks.child1.title");
-    expect(title.parentElement?.className).toContain("pl-5");
+    expect(title.parentElement?.style.paddingLeft).toBe("1.25rem");
   });
 });
 
@@ -512,7 +512,7 @@ describe("ChallengeTaskList — child task popup", () => {
     expect(screen.queryByLabelText("tasks.child1.title tasks.childList.completed")).toBeNull();
   });
 
-  test("completed child task name has gray text class", () => {
+  test("completed child task name has gray text", () => {
     render(
       <ChallengeTaskList
         tasks={[derivedTask, childTask1, childTask2]}
@@ -527,10 +527,10 @@ describe("ChallengeTaskList — child task popup", () => {
     const titleEl = screen.getAllByText("tasks.child1.title").find(
       (el) => el.closest("[role='dialog']"),
     );
-    expect(titleEl?.className).toContain("text-zinc-400");
+    expect(titleEl?.style.color).toBe("oklch(0.705 0.015 286.067)");
   });
 
-  test("uncompleted child task name does not have gray text class", () => {
+  test("uncompleted child task name uses the default text color", () => {
     render(
       <ChallengeTaskList
         tasks={[derivedTask, childTask1, childTask2]}
@@ -545,10 +545,10 @@ describe("ChallengeTaskList — child task popup", () => {
     const titleEl = screen.getAllByText("tasks.child1.title").find(
       (el) => el.closest("[role='dialog']"),
     );
-    expect(titleEl?.className).not.toContain("text-zinc-400");
+    expect(titleEl?.style.color).toBe("oklch(0.37 0.013 285.805)");
   });
 
-  test("completed 完了 label has gray text class", () => {
+  test("completed 完了 label has gray text", () => {
     render(
       <ChallengeTaskList
         tasks={[derivedTask, childTask1, childTask2]}
@@ -565,10 +565,10 @@ describe("ChallengeTaskList — child task popup", () => {
     const completedLabel = Array.from(completedLabels).find(
       (el) => el.textContent === "tasks.childList.completed" && el.closest("[aria-label*='tasks.child1.title']"),
     );
-    expect(completedLabel?.className).toContain("text-zinc-400");
+    expect(completedLabel?.style.color).toBe("oklch(0.705 0.015 286.067)");
   });
 
-  test("uncompleted 完了 label does not have gray text class", () => {
+  test("uncompleted 完了 label uses the default text color", () => {
     render(
       <ChallengeTaskList
         tasks={[derivedTask, childTask1, childTask2]}
@@ -585,7 +585,7 @@ describe("ChallengeTaskList — child task popup", () => {
     const completedLabel = Array.from(completedLabels).find(
       (el) => el.textContent === "tasks.childList.completed" && el.closest("[aria-label='tasks.child1.title']"),
     );
-    expect(completedLabel?.className).not.toContain("text-zinc-400");
+    expect(completedLabel?.style.color).toBe("oklch(0.37 0.013 285.805)");
   });
 
   test("popup opens and shows empty list when derived task has no childIds", () => {
